@@ -1,0 +1,19 @@
+apiVersion: v2
+name: employee-api
+description: A production-ready REST API service for employee management
+type: application
+version: 1.0.0
+appVersion: "1.0.0"
+keywords:
+  - employee
+  - api
+  - rest
+  - nodejs
+  - mongodb
+home: https://github.com/your-org/employee-api
+sources:
+  - https://github.com/your-org/employee-api
+maintainers:
+  - name: Employee API Team
+    email: team@your-domain.com
+dependencies: []

@@ -1,0 +1,8 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: employee-api-config
+data:
+  NODE_ENV: "development"
+  LOG_LEVEL: "debug"
+  CORS_ORIGINS: "https://api.home-network.sort-tree.com,http://localhost:3000"

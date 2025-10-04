@@ -1,0 +1,14 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: employee-api-config
+  namespace: employee-api
+  labels:
+    app: employee-api
+    component: config
+data:
+  NODE_ENV: "production"
+  PORT: "4000"
+  CORS_ORIGINS: "https://api.home-network.sort-tree.com"
+  LOG_LEVEL: "info"
+  # MongoDB URI will be set via Secret

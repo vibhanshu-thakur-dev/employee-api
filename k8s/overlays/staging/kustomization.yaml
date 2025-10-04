@@ -1,0 +1,22 @@
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+
+namespace: employee-api-staging
+
+resources:
+- ../../base
+
+patchesStrategicMerge:
+- deployment-patch.yaml
+- configmap-patch.yaml
+- ingress-patch.yaml
+
+images:
+- name: employee-api
+  newName: your-registry.com/employee-api
+  newTag: staging
+
+namePrefix: staging-
+
+commonLabels:
+  environment: staging

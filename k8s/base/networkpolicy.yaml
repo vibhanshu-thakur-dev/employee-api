@@ -1,0 +1,40 @@
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: employee-api-network-policy
+  namespace: employee-api
+  labels:
+    app: employee-api
+    component: networkpolicy
+spec:
+  podSelector:
+    matchLabels:
+      app: employee-api
+      component: backend
+  policyTypes:
+  - Ingress
+  - Egress
+  ingress:
+  - from:
+    - namespaceSelector:
+        matchLabels:
+          name: ingress-nginx
+    - namespaceSelector:
+        matchLabels:
+          name: kube-system
+    ports:
+    - protocol: TCP
+      port: 4000
+  egress:
+  - to: []
+    ports:
+    - protocol: TCP
+      port: 27017  # MongoDB
+    - protocol: TCP
+      port: 53     # DNS
+    - protocol: UDP
+      port: 53     # DNS
+    - protocol: TCP
+      port: 443    # HTTPS for external APIs
+    - protocol: TCP
+      port: 80     # HTTP for external APIs

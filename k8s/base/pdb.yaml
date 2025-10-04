@@ -1,0 +1,14 @@
+apiVersion: policy/v1
+kind: PodDisruptionBudget
+metadata:
+  name: employee-api-pdb
+  namespace: employee-api
+  labels:
+    app: employee-api
+    component: pdb
+spec:
+  minAvailable: 2
+  selector:
+    matchLabels:
+      app: employee-api
+      component: backend

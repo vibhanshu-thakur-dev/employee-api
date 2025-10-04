@@ -1,0 +1,8 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: employee-api-config
+data:
+  NODE_ENV: "production"
+  LOG_LEVEL: "warn"
+  CORS_ORIGINS: "https://api.home-network.sort-tree.com,http://api.home-network.sort-tree.com"
