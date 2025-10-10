@@ -16,23 +16,3 @@ spec:
   selector:
     app: employee-api
     component: backend
----
-apiVersion: v1
-kind: Service
-metadata:
-  name: employee-api-headless
-  namespace: employee-api
-  labels:
-    app: employee-api
-    component: backend
-spec:
-  type: ClusterIP
-  clusterIP: None
-  ports:
-  - port: 4000
-    targetPort: 4000
-    protocol: TCP
-    name: http
-  selector:
-    app: employee-api
-    component: backend
